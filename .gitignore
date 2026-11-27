@@ -1,0 +1,24 @@
+# Never commit game files, decompiled game code or third-party binaries.
+# The patcher rebuilds everything on each player's PC from their own copy of the game.
+/work/
+/backup/
+/decomp/
+/lab/
+/labgame/
+/release/
+/tools/cli/
+/tools/gui/
+/tools/xdelta/
+*.win
+*.win.*
+*.xdelta
+*.zip
+*.log
+*.exe
+*.ogg
+*.mp4
+*.png
+*.dll
+!/bin/netplay.dll
+/wizard/bin/
+/wizard/obj/

@@ -1,0 +1,64 @@
+name: Build
+
+# Builds PonyvaniaOnlineCoop.exe on every push. Pushing a tag like v1.0.0 also publishes a GitHub Release
+# with the exe and a build-provenance attestation (proof the exe was built from this repository's code).
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build the wizard
+        run: dotnet build wizard/PonyvaniaOnlineCoop.csproj -c Release -nologo
+
+      - name: Check the embedded patch
+        shell: pwsh
+        run: |
+          $exe = "wizard/bin/Release/PonyvaniaOnlineCoop.exe"
+          $p = Start-Process -FilePath $exe -ArgumentList "--selftest --quiet --log selftest.log" -Wait -PassThru
+          Get-Content selftest.log
+          if ($p.ExitCode -ne 0) { throw "self-test failed" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PonyvaniaOnlineCoop
+          path: wizard/bin/Release/PonyvaniaOnlineCoop.exe
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: PonyvaniaOnlineCoop
+
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: PonyvaniaOnlineCoop.exe
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${{ github.ref_name }}" PonyvaniaOnlineCoop.exe
+          --repo "${{ github.repository }}" --title "Ponyvania Online Co-op ${{ github.ref_name }}" --generate-notes

@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Ponyvania Online Co-op wizard: one window to install/uninstall the mod and to host or join.
+       .NET Framework 4.8 ships with Windows 10/11, so the exe needs nothing installed. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>PonyvaniaOnlineCoop</AssemblyName>
+    <RootNamespace>PonyvaniaOnlineCoop</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <Product>Ponyvania Online Co-op</Product>
+    <Description>Installs online co-op for Ponyvania: Order of Equestria and hosts or joins games.</Description>
+    <Copyright>Copyright (c) 2026 GoldenCarrotMLP (MIT)</Copyright>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reference assemblies so the project also builds on machines/CI without the .NET Framework targeting pack. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <!-- The patch is embedded (src/build.csx, src/lab.csx, src/gml/*.gml, bin/netplay.dll), so the exe needs no repo files at run time.
+       build.csx derives the build id from the patched code and netplay.dll; Patcher.EmbeddedPatchId() fingerprints these files. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\src\build.csx" LogicalName="patch/src/build.csx" />
+    <EmbeddedResource Include="..\src\lab.csx" LogicalName="patch/src/lab.csx" />
+    <EmbeddedResource Include="..\src\gml\*.gml" LogicalName="patch/src/gml/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\bin\netplay.dll" LogicalName="patch/bin/netplay.dll" />
+  </ItemGroup>
+
+  <!-- Shown by Settings > Licenses. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\LICENSE" LogicalName="docs/LICENSE.txt" />
+    <EmbeddedResource Include="..\THIRD-PARTY-NOTICES.txt" LogicalName="docs/THIRD-PARTY-NOTICES.txt" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,10 @@
+# Line endings: text files are normalized; build.csx hashes them with CRLF folded to LF, so checkouts agree.
+*.ps1  text eol=crlf
+*.sh   text eol=lf
+*.c    text
+*.cs   text
+*.csx  text
+*.gml  text
+*.md   text
+*.yml  text
+*.dll  binary
