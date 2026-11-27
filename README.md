@@ -1,6 +1,7 @@
 # Ponyvania Online Co-op
 
-Online multiplayer for **Ponyvania: Order of Equestria**. The game's built-in 2-player couch co-op becomes
+Online multiplayer for **[Ponyvania: Order of Equestria](https://ziggylung.itch.io/ponyvania)** by Ziggylung Studios. The game's built-in
+2-player couch co-op becomes
 online co-op: each player runs their own copy of the game, the two copies exchange button presses every
 frame and stay identical (*lockstep netplay*). Connect over your home network or the internet with an
 IP address and port. No controller is required on either side.
@@ -17,8 +18,10 @@ game from your own copy, on your own PC.
 ## What you need
 
 - Windows 10 or 11
-- Ponyvania: Order of Equestria **v3.12**. The launcher checks that `data.win` has SHA-256
-  `4b6dc5b2c7c97342fb6c1d2e3f2c83d1b73a670fa39d5ed9cd126e528c894b77`. Both players need this same version.
+- Ponyvania: Order of Equestria **v3.12** for Windows, from [itch.io](https://ziggylung.itch.io/ponyvania)
+  (`Ponyvania_Installer_Win_312.zip`, the current Windows download as of November 2026). The launcher checks that
+  `data.win` has SHA-256 `4b6dc5b2c7c97342fb6c1d2e3f2c83d1b73a670fa39d5ed9cd126e528c894b77`. Both players need this
+  same version. If the game gets a newer Windows version, the launcher will refuse it until this mod is updated for it.
 - An internet connection the first time you install (the launcher downloads UndertaleModTool, about 60 MB)
 
 ## Get started
@@ -193,4 +196,5 @@ commit game files or decompiled game code.
   in the launcher under Settings > Licenses).
 - [UndertaleModTool](https://github.com/UnderminersTeam/UndertaleModTool) (GPL-3.0) decompiles and rebuilds the game
   code. The launcher downloads it from its official release; it is not included here.
-- Ponyvania: Order of Equestria belongs to its creators. This is a fan-made mod, not affiliated with them.
+- [Ponyvania: Order of Equestria](https://ziggylung.itch.io/ponyvania) is made by Ziggylung Studios; get the game on itch.io. This is a fan-made
+  mod, not affiliated with or endorsed by its creators.
