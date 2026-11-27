@@ -5,6 +5,42 @@ input (lockstep) and must stay identical. Connect by IP:port (LAN, or internet a
 Distribution: this repo holds only our code; the launcher (`PonyvaniaOnlineCoop.exe`, `wizard/`) builds the online
 data.win on each player's PC from their own original data.win (bring-your-own-game).
 
+## Resume here (next session)
+1. Read this file, then README.md (player + developer docs). docs/determinism-audit.md is the pre-implementation audit.
+2. Build: `dotnet build wizard/PonyvaniaOnlineCoop.csproj -c Release`. Lab: `tools\dev\lab-setup.ps1` (builds the exe,
+   makes labgame\ with its own save folder %LOCALAPPDATA%\PonyvaniaNetLab), then `tools\dev\run2.ps1` (host + client on
+   one PC), `step.ps1` / `mash2.ps1` (keys + screenshots), `wizard-ui.ps1` (click launcher buttons). Headless launcher
+   tests: `PonyvaniaOnlineCoop.exe --install|--uninstall|--build ... --quiet --log <file>` on a scratch copy of the game
+   (Ponyvania.exe + backup\data.win.orig as data.win); set PONYVANIA_COOP_SETTINGS for UI tests.
+3. Never test on the real game folder or the real save folder; never let test tools open windows/UAC on the desktop.
+4. Release: bump <Version> in the csproj and ModVersion in src/build.csx (the self-test fails if they differ), commit,
+   `git tag vX.Y.Z`, push the tag: GitHub Actions builds, attests and publishes the exe. Changing src/ or
+   bin/netplay.dll changes the build id, so every player must update together.
+
+## Publication
+- GitHub: https://github.com/GoldenCarrotMLP/ponyvania-online-coop (public, MIT). Commits are authored by the repo
+  owner only.
+- v1.0.0 released 2026-11-27 (tag v1.0.0, release built by GitHub Actions run 46063772642). Release exe
+  PonyvaniaOnlineCoop.exe, 410,112 bytes, sha256 b85a563fc26bf7765f48d18d648f18e8ca6ca1fc20b833bdc94d4c34d2087434,
+  build-provenance attestation on GitHub. Verified after download: self-test OK (patch id f27691a93c4b09f6), builds
+  1.0.0-55f30cef594d from a clean v3.12 copy.
+
+## Upstream game and developer
+- Ponyvania: Order of Equestria by Ziggylung Studios: https://ziggylung.itch.io/ponyvania (also Twitter/X @ZiggyLung,
+  patreon.com/ziggylung, fan wiki ponyvania-order-of-equestria.fandom.com). No public Discord found (2026-11-27).
+- The Windows download on 2026-11-27 was Ponyvania_Installer_Win_312.zip (v3.12, 317 MB). The developer still posts
+  updates (Trophy Oct 2025, Linux Jan 2026, Android ~Nov 2026): a new Windows version means a new mod version
+  (the launcher refuses any data.win that is not the v3.12 original).
+- The developer replies to itch.io comments. On modding they wrote that the game was not made with mods in mind,
+  that they know no good alternative to UndertaleModTool, and that they are considering releasing the source code
+  in a few years for modders. No formal permission for this mod yet; asking them was suggested to the owner.
+
+## Local-only material (ignored by git, on the dev PC)
+- `backup/`: original data.win (data.win.orig) and a backup of the real saves. `labgame/`: the test lab.
+- `work/audits/`: full reports of both pre-publish audits (JSON + summaries). `work/lab/`: test screenshots.
+- %LOCALAPPDATA%\PonyvaniaOnlineCoop: the launcher's UndertaleModTool download and decompile cache.
+- Legacy, unused: `decomp/`, `lab/`, `release/` (old xdelta package), `tools/cli|gui|xdelta`.
+
 ## Status (2026-11-27)
 - Mod version 1.0.0, build id `1.0.0-55f30cef594d` (deterministic: the same id from different folders, CRLF and LF
   checkouts, and repeated builds; an earlier script builder and the exe produced byte-identical data.win files).
